@@ -40,6 +40,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .mark{width:32px;height:32px;flex:none}
 .nav-links{display:flex;gap:28px;font-size:14px;font-weight:600;color:var(--muted)}
 .nav-links a:hover{color:var(--text)}
+.nav-toggle{display:none;background:transparent;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;border-radius:999px;padding:12px 22px;transition:transform .15s ease,background .15s ease}
 .btn:hover{transform:translateY(-1px)}
 .btn-lime{background:var(--lime);color:var(--lime-ink)}
@@ -119,7 +120,7 @@ h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.03em;font-
 .work-info .btn{margin-top:auto;width:max-content}
 
 /* pricing */
-.pricing{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:900px}
+.pricing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1200px}
 .plan{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:34px;display:flex;flex-direction:column}
 .plan.pro{background:linear-gradient(180deg,rgba(200,255,61,.08),var(--surface) 45%);border-color:rgba(200,255,61,.4)}
 .plan-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
@@ -158,6 +159,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
 
 @media (max-width:900px){.portfolio{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pricing{grid-template-columns:repeat(2,minmax(0,1fr))}
   .problem{grid-template-columns:repeat(2,1fr)}
   .work{grid-template-columns:1fr}
   .timeline{grid-template-columns:1fr;gap:26px}
@@ -167,7 +169,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 }
 @media (max-width:720px){.portfolio{grid-template-columns:1fr}.project{min-height:290px}
   .wrap{padding:0 16px}
-  .nav-links{display:none}
+  nav .wrap{height:auto;min-height:68px;flex-wrap:wrap;gap:10px;padding-top:10px;padding-bottom:10px}
+  .nav-toggle{display:inline-flex;order:2;margin-left:auto;align-items:center;gap:7px}
+  nav .btn{order:3;margin-left:0}
+  .nav-links{display:none;order:4;flex-basis:100%;flex-direction:column;gap:0;padding:8px 0 4px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:10px 2px;border-top:1px solid var(--line)}
   .hero{padding:72px 0 60px}
   section{padding:64px 0}
   .problem,.services,.pricing{grid-template-columns:1fr}
@@ -191,10 +198,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 <nav>
   <div class="wrap">
     <a href="#" class="brand"><svg class="mark"><use href="#lp-mark"/></svg>LaunchPad <span>Studio</span></a>
-    <div class="nav-links">
-      <a href="solutions.html">Services</a><a href="work.html">Work</a><a href="demos.html">Try demos</a><a href="#services">Services</a><a href="#pricing">Pricing</a>
+    <div class="nav-links" id="primary-nav">
+      <a href="solutions.html">Services</a><a href="work.html">Work</a><a href="#work">Samples</a><a href="#pricing">Pricing</a>
     </div>
-    <a class="btn btn-lime" data-x href="#">DM us</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu <span aria-hidden="true">☰</span></button>
+    <a class="btn btn-lime" data-ig href="https://www.instagram.com/">DM us</a>
   </div>
 </nav>
 
@@ -206,7 +214,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     <h1>We make your business <em>impossible to ignore.</em></h1>
     <p class="lead">Distinctive websites and launch experiences for brands, hotels, fashion labels, restaurants, startups and Web3 teams. Strategy, design and build, all in one studio.</p>
     <div class="hero-cta">
-      <a class="btn btn-lime" data-x href="#">Start your launch →</a>
+      <a class="btn btn-lime" data-ig href="https://www.instagram.com/">Start your launch →</a>
       <a class="btn btn-ghost" href="solutions.html">Explore services</a>
     </div>
     <div class="hero-meta">
@@ -220,15 +228,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 <section>
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="label">The problem</div>
-      <h2>Most launches don't fail on the idea. They fail on the launch.</h2>
-      <p>We know because we've launched projects ourselves and made these mistakes. Investors and communities judge a project in seconds, and these are what they notice first.</p>
+      <div class="label">The first impression</div>
+      <h2>People decide quickly whether your business feels right for them.</h2>
+      <p>A clear, considered online presence helps customers understand what you offer, trust your brand and take the next step.</p>
     </div>
     <div class="problem">
-      <div class="p-card reveal"><div class="x">✕</div><h3>A rushed website</h3><p>Template sites and broken links make serious projects look like a cash grab.</p></div>
-      <div class="p-card reveal"><div class="x">✕</div><h3>No clear docs</h3><p>If people can't explain your project in one sentence, they won't buy in.</p></div>
-      <div class="p-card reveal"><div class="x">✕</div><h3>A silent Telegram</h3><p>Communities with no structure go quiet after day one, and so does momentum.</p></div>
-      <div class="p-card reveal"><div class="x">✕</div><h3>Last-minute content</h3><p>Announcements written at 2am read like it. Launch week needs a plan.</p></div>
+      <div class="p-card reveal"><div class="x">✕</div><h3>Unclear offer</h3><p>Visitors should understand what you do and who it is for without having to guess.</p></div>
+      <div class="p-card reveal"><div class="x">✕</div><h3>Scattered information</h3><p>Bring your key services, products and contact details together in one easy place.</p></div>
+      <div class="p-card reveal"><div class="x">✕</div><h3>A forgettable first look</h3><p>A consistent visual identity makes your business easier to recognize and remember.</p></div>
+      <div class="p-card reveal"><div class="x">✕</div><h3>No clear next step</h3><p>Give customers a simple path to enquire, visit your socials or learn more.</p></div>
     </div>
   </div>
 </section>
@@ -247,45 +255,26 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="label">What we handle</div>
-      <h2>Websites, content and the systems behind them.</h2>
+      <h2>Websites and launch-ready creative.</h2>
     </div>
     <div class="services">
       <div class="s-card reveal"><span class="num">01</span>
         <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg></div>
         <h3>Business websites</h3><p>A clear, conversion-focused website shaped around your customers and goals.</p>
-        <ul><li>Custom design in your brand</li><li>Products, services, menus or rooms</li><li>Mobile-ready with contact and booking paths</li></ul></div>
+        <ul><li>Custom design in your brand</li><li>Clear pages for your products or services</li><li>Mobile-ready with contact links</li></ul></div>
       <div class="s-card reveal"><span class="num">02</span>
         <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg></div>
-        <h3>Business content</h3><p>Make your offer easy to understand and easy to choose.</p>
-        <ul><li>Brand messaging and service pages</li><li>Product, menu and hospitality copy</li><li>Guides, FAQs and launch materials</li></ul></div>
+        <h3>Logo & brand assets</h3><p>Give your business a consistent look across its website and launch materials.</p>
+        <ul><li>Simple custom logo</li><li>Branded digital banner</li><li>Flyers in the Pro Launch package</li></ul></div>
       <div class="s-card reveal"><span class="num">03</span>
         <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12l16-7-5 16-3-7z"/></svg></div>
-        <h3>Social media management</h3><p>Consistent content and active care for your business accounts.</p>
-        <ul><li>Content planning and publishing</li><li>Inbox and community coordination</li><li>Monthly reporting in Pro</li></ul></div>
+        <h3>Motion & video edits</h3><p>Short, polished product videos made from footage you provide.</p>
+        <ul><li>Two edits up to 30 seconds in Pro Launch</li><li>One consolidated revision round</li><li>Filming and extra versions are separate</li></ul></div>
       <div class="s-card reveal"><span class="num">04</span>
         <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="9" r="3.5"/><circle cx="17" cy="11" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2 1-3.8 3-4.4"/></svg></div>
-        <h3>Online services</h3><p>Connect the tools that help a small business run smoothly online.</p>
-        <ul><li>CRM and customer follow-up flows</li><li>Booking, orders and stock workflows</li><li>Tool setup and integrations by scope</li></ul></div>
+        <h3>Social media management</h3><p>Keep one business account active with a simple monthly content rhythm.</p>
+        <ul><li>$100 per month</li><li>Up to 8 total posts with captions and scheduling</li><li>Client supplies photos, footage and business updates</li></ul></div>
     </div>
-  </div>
-</section>
-
-<section id="operations">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="label">Beyond the website</div>
-      <h2>Help the whole business run better online.</h2>
-      <p>We can configure and connect business tools around how you work. Software subscriptions and larger integrations are scoped separately.</p>
-    </div>
-    <div class="services">
-      <article class="s-card reveal"><span class="num">01</span><h3>Customer hub</h3><p>Organize leads, customers, conversations, tasks and follow-ups in a CRM.</p></article>
-      <article class="s-card reveal"><span class="num">02</span><h3>Bookings</h3><p>Publish branded booking flows with availability, confirmations, reminders and calendar connections.</p></article>
-      <article class="s-card reveal"><span class="num">03</span><h3>Stock control</h3><p>Track products, variants, stock levels, low-stock alerts and multiple locations.</p></article>
-      <article class="s-card reveal"><span class="num">04</span><h3>Orders & fulfilment</h3><p>Connect enquiries or shop orders to invoices, delivery, returns and customer updates.</p></article>
-      <article class="s-card reveal"><span class="num">05</span><h3>Automations & reports</h3><p>Reduce repetitive admin with reminders, workflow steps and practical owner dashboards.</p></article>
-      <article class="s-card reveal"><span class="num">06</span><h3>Access & activity controls</h3><p>Set staff permissions, enable sign-in protections and keep change records to help flag mistakes or suspicious activity.</p></article>
-    </div>
-    <p class="terms">These controls can reduce risk and improve visibility; they cannot guarantee that fraud will be prevented. We configure third-party tools such as Zoho when appropriate. Software fees are separate.</p>
   </div>
 </section>
 
@@ -297,10 +286,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     </div>
     <div class="timeline reveal">
       <div class="step"><div class="dot">1</div><h4>Brief</h4><p>We learn how the business works and what needs to improve.</p></div>
-      <div class="step"><div class="dot">2</div><h4>Direction</h4><p>We agree the tools, pages, priorities and scope.</p></div>
-      <div class="step"><div class="dot">3</div><h4>Build</h4><p>We build the agreed website and business workflows.</p></div>
-      <div class="step"><div class="dot">4</div><h4>Review</h4><p>You review the setup and test key customer paths.</p></div>
-      <div class="step"><div class="dot">5</div><h4>Launch-ready</h4><p>We hand over the system or continue managing your plan.</p></div>
+      <div class="step"><div class="dot">2</div><h4>Direction</h4><p>We agree the pages, visual direction, materials and scope.</p></div>
+      <div class="step"><div class="dot">3</div><h4>Build</h4><p>We create the agreed website and brand assets.</p></div>
+      <div class="step"><div class="dot">4</div><h4>Review</h4><p>You review the draft and test the links and contact paths.</p></div>
+      <div class="step"><div class="dot">5</div><h4>Launch-ready</h4><p>We hand over the finished files and help you get ready to publish.</p></div>
     </div>
   </div>
 </section>
@@ -309,16 +298,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="label">The studio playground</div>
-      <h2>More than a good-looking homepage.</h2><p>Explore the customer journeys and operational features behind each concept.</p>
+      <h2>Distinct concepts for different businesses.</h2><p>Explore visual samples that show how we can shape a website around a brand, product or service.</p>
     </div>
     <div class="portfolio">
       <a class="project reveal" href="work/forme-studio/"><span>01 / FASHION</span><div class="art">✳</div><div><h3>FORME<br>STUDIO</h3><p>Editorial storefront, collection browsing, product variants and bag flow.</p><span class="sample-link">Open fashion demo ↗</span></div></a>
-      <a class="project reveal" href="work/casa-oliva/"><span>02 / HOSPITALITY</span><div class="art">⌂</div><div><h3>CASA<br>OLIVA</h3><p>Room discovery, date selection, guest count and availability request.</p><span class="sample-link">Open hotel demo ↗</span></div></a>
-      <a class="project reveal" href="work/northstar-supply/"><span>03 / SALES & RETAIL</span><div class="art">↗</div><div><h3>NORTHSTAR<br>SUPPLY</h3><p>Inventory, customer follow-up and order tracking.</p><span class="sample-link">Open operations demo ↗</span></div></a>
-      <a class="project reveal" href="work/good-table/"><span>03 / FOOD</span><div class="art">◒</div><div><h3>GOOD<br>TABLE</h3><p>Tabbed menu, booking enquiry, order and pickup flow concept.</p><span class="sample-link">Open restaurant demo ↗</span></div></a>
-      <a class="project reveal" href="work/soft-hour/"><span>04 / BEAUTY</span><div class="art">✦</div><div><h3>SOFT<br>HOUR</h3><p>Product options, add-to-bag interaction and fulfillment touchpoints.</p><span class="sample-link">Open beauty demo ↗</span></div></a>
-      <a class="project reveal" href="work/field-notes/"><span>05 / WELLNESS</span><div class="art">◉</div><div><h3>FIELD<br>NOTES</h3><p>Session schedule, category filters, booking and client intake.</p><span class="sample-link">Open wellness demo ↗</span></div></a>
-      <a class="project reveal" href="work/tidepool/"><span>06 / WEB3 CONCEPT</span><div class="art">◎</div><div><h3>TIDEPOOL</h3><p>Member onboarding, pool status, contribution rounds and FAQ.</p><span class="sample-link">Open Web3 demo ↗</span></div></a>
+      <a class="project reveal" href="work/casa-oliva/"><span>02 / HOSPITALITY</span><div class="art">⌂</div><div><h3>CASA<br>OLIVA</h3><p>A hospitality website concept with room details and a direct enquiry path.</p><span class="sample-link">Open hotel concept ↗</span></div></a>
+      <a class="project reveal" href="work/northstar-supply/"><span>03 / SALES & RETAIL</span><div class="art">↗</div><div><h3>NORTHSTAR<br>SUPPLY</h3><p>A product-focused website concept for a growing retailer.</p><span class="sample-link">Open retail concept ↗</span></div></a>
+      <a class="project reveal" href="work/good-table/"><span>04 / FOOD</span><div class="art">◒</div><div><h3>GOOD<br>TABLE</h3><p>A restaurant concept centered on its menu, atmosphere and contact details.</p><span class="sample-link">Open restaurant concept ↗</span></div></a>
+      <a class="project reveal" href="work/soft-hour/"><span>05 / BEAUTY</span><div class="art">✦</div><div><h3>SOFT<br>HOUR</h3><p>A beauty brand website concept with product storytelling and a polished visual identity.</p><span class="sample-link">Open beauty concept ↗</span></div></a>
+      <a class="project reveal" href="work/field-notes/"><span>05 / WELLNESS</span><div class="art">◉</div><div><h3>FIELD<br>NOTES</h3><p>A calm wellness brand concept with service details and a clear contact path.</p><span class="sample-link">Open wellness concept ↗</span></div></a>
+      <a class="project reveal" href="work/tidepool/"><span>07 / WEB3 CONCEPT</span><div class="art">◎</div><div><h3>TIDEPOOL</h3><p>A fictional crypto project website concept with a clear product story and FAQ.</p><span class="sample-link">Open Web3 concept ↗</span></div></a>
     </div>
     <div class="work reveal" style="margin-top:22px">
       <a href="work/tidepool/" class="work-preview">
@@ -333,7 +322,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
       <div class="work-info">
         <span class="tag">Concept project</span>
         <h3>Tidepool</h3>
-        <p>A full launch website we designed and built for a fictional DeFi savings protocol, to show exactly what you get.</p>
+        <p>A fictional DeFi savings protocol concept. Samples are visual demonstrations and do not imply that integrations or operational systems are included in our packages.</p>
         <ul>
           <li><b>✓</b> Hero, how-it-works & features</li>
           <li><b>✓</b> Tokenomics with allocation chart</li>
@@ -354,34 +343,48 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     </div>
     <div class="pricing">
       <div class="plan reveal">
-        <div class="plan-top"><h3>Launch Kit</h3></div>
-        <div class="price">$200</div>
-        <p>A polished online home for your business, ready to share.</p>
+        <div class="plan-top"><h3>Basic</h3><span class="badge">One-time</span></div>
+        <div class="price">$200<small>one-time</small></div>
+        <p>A polished online home and a simple, consistent brand identity.</p>
         <ul>
-          <li>Custom one-page business website</li>
-          <li>Mobile-ready, with contact or booking links</li>
-          <li>Starter social content pack</li>
-          <li>1 round of revisions</li>
-          <li>Delivered in 5 days</li>
+          <li>Responsive one-page business website with contact links</li>
+          <li>Simple custom logo with PNG and SVG files</li>
+          <li>One branded digital banner</li>
+          <li>Client supplies final copy and business photos</li>
+          <li>One consolidated revision round</li>
         </ul>
-        <a class="btn btn-ghost" data-x href="#">Get the Launch Kit</a>
+        <a class="btn btn-ghost" data-ig href="https://www.instagram.com/">Ask about Basic</a>
       </div>
       <div class="plan pro reveal">
-        <div class="plan-top"><h3>Launch Kit Pro</h3><span class="badge">Most complete</span></div>
-        <div class="price">$450<small>/ month</small></div>
-        <p>Your online presence, kept active and improving month to month.</p>
+        <div class="plan-top"><h3>Pro Launch</h3><span class="badge">One-time</span></div>
+        <div class="price">$350<small>one-time</small></div>
+        <p>Everything in Basic, plus a small set of launch-ready creative assets.</p>
         <ul>
-          <li>Everything in Launch Kit</li>
-          <li>Website setup plus booking, order or enquiry flows</li>
-          <li>Social media manager for ongoing planning and publishing</li>
-          <li>Monthly content calendar and performance summary</li>
-          <li>Routine website and content updates</li>
-          <li>Monthly service; channel and posting scope agreed up front</li>
+          <li>Everything included in Basic</li>
+          <li>Two edited product videos, up to 30 seconds each</li>
+          <li>Two branded flyers, one size each</li>
+          <li>Client supplies footage, product details and final copy</li>
+          <li>One consolidated revision round for the added assets</li>
+          <li>Video filming, scripting and extra versions are quoted separately</li>
         </ul>
-        <a class="btn btn-lime" data-x href="#">Get Launch Kit Pro</a>
+        <a class="btn btn-lime" data-ig href="https://www.instagram.com/">Ask about Pro Launch</a>
+      </div>
+      <div class="plan reveal">
+        <div class="plan-top"><h3>Social Management</h3><span class="badge">Monthly</span></div>
+        <div class="price">$100<small>/ month</small></div>
+        <p>Stay consistent on one social platform with a small, reliable monthly content rhythm.</p>
+        <ul>
+          <li>One social platform</li>
+          <li>Up to 8 total posts per month</li>
+          <li>Captions, scheduling and a monthly content calendar</li>
+          <li>One consolidated approval round</li>
+          <li>Client supplies photos, footage and business updates</li>
+          <li>No filming, custom video production, long-form articles, ads or daily inbox replies</li>
+        </ul>
+        <a class="btn btn-ghost" data-ig href="https://www.instagram.com/">Ask about Social Management</a>
       </div>
     </div>
-    <p class="terms reveal">Launch Kit: 50% to start, 50% on delivery. Pro: $450 monthly for ongoing social management and updates; exact channels and posting volume agreed before kickoff. Need inventory, order management, or booking setup? Ask for a tailored scope. Payment methods confirmed at kickoff.</p>
+    <div class="terms reveal"><p><b>Basic:</b> $200 one-time. <b>Pro Launch:</b> $350 one-time. Both include one consolidated revision round. A 50% deposit starts the project, with the balance due at handoff. Domains, hosting, paid software and work beyond the listed scope are separate.</p><p><b>Social Management:</b> $100/month for one platform and up to 8 total posts, including captions and scheduling. The client supplies photos, footage and business updates. Filming, custom video production, long-form articles, daily replies, ads and extra creative work are not included. Cancel before the next billing period.</p><p><b>Optional Website Care:</b> $40/month for one small website update of up to 30 minutes plus a basic link and contact-path check.</p></div>
   </div>
 </section>
 
@@ -392,10 +395,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
       <h2>Questions business owners ask.</h2>
     </div>
     <div class="faq reveal">
+      <details><summary>What does one revision round mean?</summary><p>After the first draft, you send one combined list of changes, such as wording, colors or image swaps. We make that set of changes once. New pages, a new direction, or additional rounds are quoted separately.</p></details>
+      <details><summary>What is included in Pro Launch?</summary><p>Pro Launch includes the Basic website, logo and banner, plus two edited product videos of up to 30 seconds each and two branded flyers in one size each. You provide the footage and final copy. Filming, scripting, extra versions and work beyond the listed scope are quoted separately.</p></details>
+      <details><summary>What is included in social management?</summary><p>The $100/month plan covers one platform and up to 8 total posts per month, captions, scheduling and a monthly content calendar. You provide photos, footage and business updates. Filming, custom video production, long-form articles, daily replies to messages or comments, ads and extra creative work are separate.</p></details>
+      <details><summary>What is Website Care?</summary><p>It is an optional $40/month add-on for one small website update of up to 30 minutes plus a basic link and contact-path check. New pages, redesigns, custom software and third-party fees are separate.</p></details>
+
       <details><summary>Do you write or deploy smart contracts?</summary><p>No. We focus on the launch itself: website, docs, content and community. Your contracts should be written by your developers and audited independently. That keeps your funds and your users safe.</p></details>
       <details><summary>Which chains do you work with?</summary><p>All of them. What we build doesn't depend on the chain, so Ethereum, Solana, Base, BNB Chain, TON and others are all fine.</p></details>
-      <details><summary>What do you need from me to start?</summary><p>Your project name, what it does, tokenomics (if any), links, and any brand colours or logo. If you don't have a logo yet, tell us.</p></details>
-      <details><summary>Can you really deliver in 5 days?</summary><p>Yes, as long as we get the brief and your feedback on time. The 5 days start once we have your brief and first payment.</p></details>
+      <details><summary>What do you need from me to start?</summary><p>Your business name, offer, contact details, final copy and photos. For crypto projects, include your token or project details and relevant links. If you need a logo, it is included in Basic.</p></details>
+      <details><summary>How long does a project take?</summary><p>Timing depends on the agreed scope and how quickly we receive your materials and feedback. We confirm a delivery date before work begins.</p></details>
       <details><summary>Do you take every project?</summary><p>No. We don't work with projects that promise guaranteed returns or look designed to mislead buyers. Our name goes on everything we ship.</p></details>
     </div>
   </div>
@@ -415,16 +423,32 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 <footer>
   <div class="wrap">
     <a href="#" class="brand"><svg class="mark"><use href="#lp-mark"/></svg>LaunchPad <span>Studio</span></a>
-    <div>© <span id="yr"></span> LaunchPad Studio · <a data-x href="#">Crypto on X</a> · <a data-ig href="https://instagram.com/">Business on Instagram</a></div>
+    <div>© <span id="yr"></span> LaunchPad Studio · <a data-x href="#">Crypto on X</a> · <a data-ig href="https://www.instagram.com/">Business on Instagram</a></div>
   </div>
 </footer>
 
 <script>
   /* ===== EDIT THIS: your X handle (without @) ===== */
   const X_HANDLE = "LaunchPadSqkr";
+  /* Set this to your public business Instagram profile before sharing the site. */
+  const INSTAGRAM_URL = "https://www.instagram.com/";
   /* ================================================ */
+  const menuToggle = document.querySelector(".nav-toggle");
+  menuToggle.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    document.getElementById("primary-nav").classList.toggle("open", !isOpen);
+  });
+  document.querySelectorAll("#primary-nav a").forEach(link => link.addEventListener("click", () => {
+    menuToggle.setAttribute("aria-expanded", "false");
+    document.getElementById("primary-nav").classList.remove("open");
+  }));
   document.querySelectorAll("[data-x]").forEach(a => {
     a.href = "https://x.com/" + X_HANDLE;
+    a.target = "_blank"; a.rel = "noopener";
+  });
+  document.querySelectorAll("[data-ig]").forEach(a => {
+    a.href = INSTAGRAM_URL;
     a.target = "_blank"; a.rel = "noopener";
   });
   document.getElementById("yr").textContent = new Date().getFullYear();
