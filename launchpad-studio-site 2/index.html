@@ -154,7 +154,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.eyebrow i{animation:none}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.eyebrow i{animation:none}.hero h1,.hero .lead,.hero-cta{animation:none!important;opacity:1;transform:none!important}}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
 
 @media (max-width:900px){.portfolio{grid-template-columns:repeat(2,minmax(0,1fr))}
   .problem{grid-template-columns:repeat(2,1fr)}
