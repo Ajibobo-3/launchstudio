@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidepool · Concept by LaunchPad Studio</title>
+<meta name="description" content="Tidepool is a fictional concept project designed by LaunchPad Studio as a sample launch website.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#061018;--deep:#08202a;--card:#0c2430;--line:rgba(94,230,208,.14);--text:#eafcf8;--muted:#8fb0b8;--teal:#5ee6d0;--sand:#ffd58a;--coral:#ff8a7a;--sky:#7ab8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.concept{background:#c8ff3d;color:#0a0b10;text-align:center;font-size:13px;font-weight:600;padding:9px 16px}
+.concept a{text-decoration:underline}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.logo-ic{width:30px;height:30px;border-radius:50%;border:3px solid var(--teal);display:grid;place-items:center}
+.logo-ic::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal)}
+.links{display:flex;gap:28px;color:var(--muted);font-size:15px}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:13px 22px;font-weight:600;font-size:15px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-teal{background:var(--teal);color:#04201c}
+.btn-line{border:1px solid var(--line)}
+nav .btn{padding:10px 18px}
+
+.hero{position:relative;padding:96px 0 120px;overflow:hidden}
+.waves{position:absolute;inset:auto 0 0 0;height:220px;z-index:0;opacity:.55}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.chip{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--teal);margin-bottom:24px}
+h1{font-size:clamp(42px,6.6vw,80px);line-height:1;letter-spacing:-.04em;font-weight:700}
+h1 span{color:var(--teal)}
+.hero p{color:var(--muted);font-size:19px;margin:22px 0 34px;max-width:46ch}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.pool-card{background:linear-gradient(160deg,var(--card),var(--deep));border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 40px 80px -40px rgba(94,230,208,.35)}
+.pool-head{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:6px}
+.pool-amt{font-size:42px;font-weight:700;letter-spacing:-.03em}
+.pool-amt small{font-size:16px;color:var(--teal);margin-left:6px}
+.bar{height:10px;border-radius:5px;background:rgba(255,255,255,.07);margin:18px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:72%;background:linear-gradient(90deg,var(--teal),var(--sky));border-radius:5px}
+.members{display:flex;margin-top:20px}
+.members i{width:34px;height:34px;border-radius:50%;border:2px solid var(--deep);margin-left:-8px}
+.members i:first-child{margin-left:0}
+.row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);padding:12px 0;border-top:1px solid var(--line)}
+.row b{color:var(--text);font-weight:600}
+
+section{padding:96px 0}
+.kicker{color:var(--teal);font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+h2{font-size:clamp(32px,4.4vw,50px);letter-spacing:-.035em;line-height:1.05;font-weight:700;max-width:18ch}
+.sub{color:var(--muted);margin-top:14px;max-width:56ch;font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+.st .n{font-size:14px;color:var(--teal);font-weight:600;margin-bottom:36px}
+.st h3{font-size:22px;letter-spacing:-.02em;margin-bottom:8px}
+.st p{color:var(--muted);font-size:15px}
+
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:48px}
+.ft{border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;gap:18px}
+.ft .ic{width:46px;height:46px;flex:none;border-radius:12px;background:rgba(94,230,208,.12);color:var(--teal);display:grid;place-items:center;font-size:20px}
+.ft h3{font-size:19px;margin-bottom:6px}
+.ft p{color:var(--muted);font-size:15px}
+
+.tok{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;margin-top:48px}
+.donut{width:min(340px,80vw);aspect-ratio:1;border-radius:50%;margin:0 auto;position:relative;
+  background:conic-gradient(var(--teal) 0 35%,var(--sky) 35% 55%,var(--sand) 55% 72%,var(--coral) 72% 87%,#b49bff 87% 100%)}
+.donut::after{content:"";position:absolute;inset:22%;border-radius:50%;background:var(--bg)}
+.donut span{position:absolute;inset:0;display:grid;place-items:center;z-index:1;text-align:center;font-size:14px;color:var(--muted)}
+.donut b{display:block;font-size:28px;color:var(--text)}
+.alloc{display:grid;gap:4px}
+.al{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.al i{width:12px;height:12px;border-radius:3px;flex:none}
+.al span{flex:1}
+.al small{color:var(--muted);font-size:13px;display:block}
+.al b{font-size:20px}
+
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+.q{border-top:3px solid var(--line);padding-top:20px}
+.q.on{border-color:var(--teal)}
+.q h4{font-size:15px;color:var(--teal);margin-bottom:10px}
+.q ul{list-style:none;display:grid;gap:8px;color:var(--muted);font-size:15px}
+
+.faq{max-width:760px;margin-top:40px;display:grid;gap:12px}
+details{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--card)}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{color:var(--muted);margin-top:10px;font-size:15px}
+
+.final{text-align:center;padding:90px 24px;border-radius:28px;background:radial-gradient(ellipse at 50% 120%,rgba(94,230,208,.25),transparent 60%),var(--deep);border:1px solid var(--line)}
+.final h2{margin:0 auto}
+.final p{color:var(--muted);margin:16px auto 30px;max-width:44ch}
+footer{padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:96px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:880px){
+  .hero .wrap,.tok{grid-template-columns:1fr}
+  .steps,.road{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .links{display:none}
+  .hero{padding:64px 0 100px}
+  section{padding:64px 0}
+  .steps,.feat,.road{grid-template-columns:1fr}
+  .final{padding:56px 20px}
+}
+</style>
+</head>
+<body>
+<div class="concept">Concept project: Tidepool is fictional, designed by LaunchPad Studio as a sample. <a href="../../">← Back to LaunchPad Studio</a></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#"><span class="logo-ic"></span>Tidepool</a>
+  <div class="links"><a href="#how">How it works</a><a href="#token">Token</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a></div>
+  <a class="btn btn-teal" href="#">Launch app</a>
+</div></nav>
+
+<header class="hero">
+  <svg class="waves" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120 C 240 60 480 180 720 120 S 1200 60 1440 120 V220 H0Z" fill="#0a2a33"/>
+    <path d="M0 160 C 240 110 480 210 720 160 S 1200 110 1440 160 V220 H0Z" fill="#0c3440"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <div class="chip">● Savings circles, onchain</div>
+      <h1>Save together.<br><span>Earn together.</span></h1>
+      <p>Tidepool turns the savings circle your family has used for generations into a transparent onchain pool. Contribute with people you trust, take turns receiving the pot, and earn yield while it waits.</p>
+      <div class="cta-row"><a class="btn btn-teal" href="#">Start a pool →</a><a class="btn btn-line" href="#how">How it works</a></div>
+    </div>
+    <div class="pool-card">
+      <div class="pool-head"><span>Family Circle · Pool #214</span><span>Round 8 / 11</span></div>
+      <div class="pool-amt">$4,180<small>+4.2% APY</small></div>
+      <div class="bar"><i></i></div>
+      <div class="pool-head"><span>Next payout in 3 days</span><span>72% funded</span></div>
+      <div class="members">
+        <i style="background:#5ee6d0"></i><i style="background:#7ab8ff"></i><i style="background:#ffd58a"></i><i style="background:#ff8a7a"></i><i style="background:#b49bff"></i><i style="background:#2b6f6a"></i>
+      </div>
+      <div class="row" style="margin-top:18px"><span>Contribution</span><b>$380 / month</b></div>
+      <div class="row"><span>Next recipient</span><b>0x9f…a12c</b></div>
+    </div>
+  </div>
+</header>
+
+<section id="how"><div class="wrap">
+  <div class="kicker">How it works</div>
+  <h2>Three steps. No middleman holding the money.</h2>
+  <p class="sub">Every contribution and payout is recorded onchain, so everyone in the circle can see exactly where the money is.</p>
+  <div class="steps">
+    <div class="st"><div class="n">01</div><h3>Create a circle</h3><p>Set the amount, the schedule and invite the people you trust.</p></div>
+    <div class="st"><div class="n">02</div><h3>Contribute each round</h3><p>Everyone pays in automatically. Idle funds earn yield in the pool.</p></div>
+    <div class="st"><div class="n">03</div><h3>Take your turn</h3><p>Each round, one member receives the pot, plus their share of yield.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="kicker">Why Tidepool</div>
+  <h2>The circle you know, without the trust problems.</h2>
+  <div class="feat">
+    <div class="ft"><div class="ic">◉</div><div><h3>Fully transparent</h3><p>Every payment is visible to every member, in real time.</p></div></div>
+    <div class="ft"><div class="ic">↻</div><div><h3>Automatic rounds</h3><p>No chasing people for payments. The schedule runs itself.</p></div></div>
+    <div class="ft"><div class="ic">↗</div><div><h3>Yield while you wait</h3><p>Funds waiting for payout earn yield instead of sitting idle.</p></div></div>
+    <div class="ft"><div class="ic">✦</div><div><h3>Reputation that travels</h3><p>Complete circles on time and build an onchain savings record.</p></div></div>
+  </div>
+</div></section>
+
+<section id="token" style="padding-top:0"><div class="wrap">
+  <div class="kicker">Tokenomics</div>
+  <h2>$TIDE: built for the community that uses it.</h2>
+  <div class="tok">
+    <div class="donut"><span><div><b>100M</b>Total supply</div></span></div>
+    <div class="alloc">
+      <div class="al"><i style="background:var(--teal)"></i><span>Community & rewards<small>Earned by completing circles</small></span><b>35%</b></div>
+      <div class="al"><i style="background:var(--sky)"></i><span>Ecosystem fund<small>Grants, partnerships, integrations</small></span><b>20%</b></div>
+      <div class="al"><i style="background:var(--sand)"></i><span>Team<small>12-month cliff, 36-month vesting</small></span><b>17%</b></div>
+      <div class="al"><i style="background:var(--coral)"></i><span>Liquidity<small>Locked at launch</small></span><b>15%</b></div>
+      <div class="al"><i style="background:#b49bff"></i><span>Treasury<small>Governed by holders</small></span><b>13%</b></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="roadmap" style="padding-top:0"><div class="wrap">
+  <div class="kicker">Roadmap</div>
+  <h2>Where we're going.</h2>
+  <div class="road">
+    <div class="q on"><h4>Phase 1 · Launch</h4><ul><li>Public beta</li><li>$TIDE launch</li><li>First 1,000 circles</li></ul></div>
+    <div class="q"><h4>Phase 2 · Grow</h4><ul><li>Mobile app</li><li>Stablecoin options</li><li>Circle templates</li></ul></div>
+    <div class="q"><h4>Phase 3 · Expand</h4><ul><li>Multi-chain pools</li><li>Reputation scores</li><li>Partner integrations</li></ul></div>
+    <div class="q"><h4>Phase 4 · Govern</h4><ul><li>Holder governance</li><li>Treasury grants</li><li>Community councils</li></ul></div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <div class="kicker">FAQ</div>
+  <h2>Good questions.</h2>
+  <div class="faq">
+    <details><summary>What happens if someone stops paying?</summary><p>Members lock a small deposit when joining. Missed payments are covered from it, and the member loses their place in the payout order.</p></details>
+    <details><summary>Where does the yield come from?</summary><p>Funds waiting for payout are placed in established lending markets. Yield isn't guaranteed and can change.</p></details>
+    <details><summary>Do I need $TIDE to use Tidepool?</summary><p>No. Anyone can create or join a circle. $TIDE rewards members who complete circles and governs the protocol.</p></details>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="final">
+    <h2>Your circle, onchain.</h2>
+    <p>Start a pool in minutes with the people you already trust.</p>
+    <a class="btn btn-teal" href="#">Start a pool →</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Tidepool is a fictional concept for demonstration only.</span>
+  <span>Website by <a href="../../" style="color:var(--teal)">LaunchPad Studio</a></span>
+</div></footer>
+</body>
+</html>
