@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LaunchPad Studio · We launch crypto projects properly</title>
-<meta name="description" content="Launch websites, litepapers, launch content and community setup for crypto projects. Delivered in 5 days.">
-<meta property="og:title" content="LaunchPad Studio · We launch crypto projects properly">
-<meta property="og:description" content="Websites, litepapers, launch content & community setup. Delivered in 5 days.">
+<title>LaunchPad Studio · Digital presence, launched properly</title>
+<meta name="description" content="Beautiful websites and brand experiences for businesses in every industry. From fashion and hospitality to Web3 and beyond.">
+<meta property="og:title" content="LaunchPad Studio · Digital presence, launched properly">
+<meta property="og:description" content="Distinctive digital experiences for brands in every industry.">
 <meta property="og:image" content="assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png">
@@ -28,6 +28,9 @@ a{color:inherit;text-decoration:none}
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
   background-size:72px 72px;mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%);opacity:.6}
 .glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(90px);pointer-events:none}
+.hero h1{animation:rise .9s both}.hero .lead{animation:rise .9s .12s both}.hero-cta{animation:rise .9s .22s both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.industries{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.industry{min-height:168px;border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,filter .3s;overflow:hidden}.industry:hover{transform:translateY(-7px) rotate(-.5deg);filter:brightness(1.12)}.industry b{font-size:23px}.industry span{font-size:42px}.industry:nth-child(1){background:#d8ff55;color:#111}.industry:nth-child(2){background:#ff9e7a;color:#21130f}.industry:nth-child(3){background:#b7a9ff;color:#171329}.industry:nth-child(4){background:#8edfd1;color:#0a2522}.portfolio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.project{color:inherit;cursor:pointer}.project:focus-visible{outline:3px solid var(--lime);outline-offset:4px}.project{min-height:330px;border-radius:24px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .35s}.project:hover{transform:translateY(-8px)}.sample-link{font-weight:800;margin-top:14px;display:inline-block}.project h3{font-size:27px;line-height:1.1}.project p{opacity:.75}.project .art{font-size:76px;align-self:flex-end;transition:transform .5s}.project:hover .art{transform:scale(1.18) rotate(-8deg)}.project:nth-child(1){background:linear-gradient(145deg,#f6c9bc,#e98068);color:#29100d}.project:nth-child(2){background:linear-gradient(145deg,#d8ff55,#83a927);color:#12190a}.project:nth-child(3){background:linear-gradient(145deg,#c2e8ff,#628ab0);color:#102236}.project:nth-child(4){background:linear-gradient(145deg,#e5c9ff,#9a6cca);color:#21112e}.project:nth-child(5){background:linear-gradient(145deg,#ffe2a1,#e4a342);color:#2d1b08}.project:nth-child(6){background:linear-gradient(145deg,#9be8dc,#349b8a);color:#062520}
 
 /* nav */
 nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(10,11,16,.72);border-bottom:1px solid var(--line)}
@@ -74,6 +77,7 @@ h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.03em;font-
 /* video */
 .video-box{border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--surface);max-width:560px;margin:0 auto;box-shadow:0 30px 80px -30px rgba(200,255,61,.25)}
 .video-box video{display:block;width:100%;height:auto}
+.video-intro{text-align:center;margin:24px auto 0;max-width:650px}.video-intro h2{font-size:clamp(28px,4vw,42px)}.video-intro p{color:var(--muted);margin-top:10px}
 
 /* services */
 .services{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
@@ -152,7 +156,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.eyebrow i{animation:none}}
 
-@media (max-width:900px){
+@media (max-width:900px){.portfolio{grid-template-columns:repeat(2,minmax(0,1fr))}
   .problem{grid-template-columns:repeat(2,1fr)}
   .work{grid-template-columns:1fr}
   .timeline{grid-template-columns:1fr;gap:26px}
@@ -160,7 +164,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   .step{display:grid;grid-template-columns:44px 1fr;column-gap:18px;padding:0}
   .step .dot{grid-row:span 2;margin:0}
 }
-@media (max-width:720px){
+@media (max-width:720px){.portfolio{grid-template-columns:1fr}.project{min-height:290px}
   .wrap{padding:0 16px}
   .nav-links{display:none}
   .hero{padding:72px 0 60px}
@@ -197,9 +201,9 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <div class="glow" style="width:520px;height:520px;background:rgba(200,255,61,.16);top:-120px;right:-80px"></div>
   <div class="glow" style="width:480px;height:480px;background:rgba(123,97,255,.16);bottom:-160px;left:-160px"></div>
   <div class="wrap">
-    <div class="eyebrow"><i></i>Taking 3 projects this month</div>
-    <h1>We launch crypto projects <em>properly.</em></h1>
-    <p class="lead">Launch website, litepaper, launch content and community setup, all handled for you and delivered in 5 days. You keep building. We make the launch look like it deserves to win.</p>
+    <div class="eyebrow"><i></i>Good ideas deserve a great online presence</div>
+    <h1>We make your business <em>impossible to ignore.</em></h1>
+    <p class="lead">Distinctive websites and launch experiences for brands, hotels, fashion labels, restaurants, startups and Web3 teams. Strategy, design and build, all in one studio.</p>
     <div class="hero-cta">
       <a class="btn btn-lime" data-x href="#">Start your launch →</a>
       <a class="btn btn-ghost" href="#pricing">See packages</a>
@@ -207,7 +211,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <div class="hero-meta">
       <div><b>5 days</b> from brief to launch-ready</div>
       <div><b>Fixed prices</b> · no surprises</div>
-      <div><b>Any chain</b> · ETH, Solana, Base, BNB & more</div>
+      <div><b>Any industry</b> · one sharp digital presence</div>
     </div>
   </div>
 </header>
@@ -231,11 +235,13 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <section style="padding-top:20px">
   <div class="wrap reveal">
     <div class="video-box">
-      <video src="assets/intro.mp4" poster="" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="assets/intro.mp4" autoplay muted loop playsinline preload="metadata" aria-label="LaunchPad Studio brand film"></video>
     </div>
+    <div class="video-intro"><h2>Big ideas deserve a <em>beautiful</em> online home.</h2><p>From a fashion label or boutique hotel to a restaurant, startup or crypto project, we make your next move look the part.</p></div>
   </div>
 </section>
 
+<section id="industries"><div class="wrap"><div class="sec-head reveal"><div class="label">Made for your kind of business</div><h2>Different worlds. One studio.</h2><p>We shape each experience around the people you want to reach.</p></div><div class="industries"><a class="industry reveal" href="#work"><span>✳</span><b>Fashion & retail</b></a><a class="industry reveal" href="#work"><span>⌂</span><b>Hotels & stays</b></a><a class="industry reveal" href="#work"><span>◒</span><b>Food & lifestyle</b></a><a class="industry reveal" href="#work"><span>↗</span><b>Tech, Web3 & more</b></a></div></div></section>
 <section id="services">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -282,10 +288,18 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <section id="work">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="label">Sample work</div>
-      <h2>See the standard before you pay for it.</h2>
+      <div class="label">The studio playground</div>
+      <h2>Six worlds. Six ways to stand out.</h2><p>Concept directions that show how we can shape a digital home for very different businesses.</p>
     </div>
-    <div class="work reveal">
+    <div class="portfolio">
+      <a class="project reveal" href="work/forme-studio/"><span>01 / FASHION</span><div class="art">✳</div><div><h3>FORME<br>STUDIO</h3><p>Independent fashion, made unforgettable.</p><span class="sample-link">Explore concept ↗</span></div></a>
+      <a class="project reveal" href="work/casa-oliva/"><span>02 / HOSPITALITY</span><div class="art">⌂</div><div><h3>CASA<br>OLIVA</h3><p>A slower kind of coastal stay.</p><span class="sample-link">Explore concept ↗</span></div></a>
+      <a class="project reveal" href="work/good-table/"><span>03 / FOOD</span><div class="art">◒</div><div><h3>GOOD<br>TABLE</h3><p>Seasonal plates. A seat worth saving.</p><span class="sample-link">Explore concept ↗</span></div></a>
+      <a class="project reveal" href="work/soft-hour/"><span>04 / BEAUTY</span><div class="art">✦</div><div><h3>SOFT<br>HOUR</h3><p>Rituals for your everyday glow.</p><span class="sample-link">Explore concept ↗</span></div></a>
+      <a class="project reveal" href="work/field-notes/"><span>05 / WELLNESS</span><div class="art">◉</div><div><h3>FIELD<br>NOTES</h3><p>Find your way back to balance.</p><span class="sample-link">Explore concept ↗</span></div></a>
+      <a class="project reveal" href="work/tidepool/"><span>06 / WEB3 CONCEPT</span><div class="art">◎</div><div><h3>TIDEPOOL</h3><p>Community savings circles, onchain.</p><span class="sample-link">Explore sample ↗</span></div></a>
+    </div>
+    <div class="work reveal" style="margin-top:22px">
       <a href="work/tidepool/" class="work-preview">
         <div class="browser-bar"><i></i><i></i><i></i></div>
         <div class="wp-body">
@@ -371,7 +385,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <div class="label">Ready when you are</div>
       <h2>Your project deserves a proper launch.</h2>
       <p>Tell us what you're building. We'll reply within 24 hours with a plan and a start date.</p>
-      <div class="hero-cta"><a class="btn btn-lime" data-x href="#">DM us on X →</a></div>
+      <div class="hero-cta"><a class="btn btn-lime" data-x href="#">Crypto projects on X →</a><a class="btn btn-ghost" data-ig href="https://instagram.com/">Other businesses on Instagram ↗</a></div>
     </div>
   </div>
 </section>
@@ -379,13 +393,13 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <footer>
   <div class="wrap">
     <a href="#" class="brand"><svg class="mark"><use href="#lp-mark"/></svg>LaunchPad <span>Studio</span></a>
-    <div>© <span id="yr"></span> LaunchPad Studio · <a data-x href="#">X / Twitter</a></div>
+    <div>© <span id="yr"></span> LaunchPad Studio · <a data-x href="#">Crypto on X</a> · <a data-ig href="https://instagram.com/">Business on Instagram</a></div>
   </div>
 </footer>
 
 <script>
   /* ===== EDIT THIS: your X handle (without @) ===== */
-  const X_HANDLE = "LaunchPadStudio";
+  const X_HANDLE = "LaunchPadSqkr";
   /* ================================================ */
   document.querySelectorAll("[data-x]").forEach(a => {
     a.href = "https://x.com/" + X_HANDLE;
