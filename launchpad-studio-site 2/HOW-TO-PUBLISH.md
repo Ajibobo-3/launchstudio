@@ -5,8 +5,8 @@ This is a static website. It does not need a build step or server code.
 ## Before publishing
 
 1. Open `index.html` in a text editor.
-2. Near the bottom, find `const X_HANDLE = "LaunchPadStudio";` and replace the value with your X username without the `@`.
-3. Check the package prices and payment methods in the pricing section. The current page lists $350 and $750, a 50% deposit, and USDT/USDC or bank transfer. Change these to the terms you actually offer.
+2. Near the bottom, find `const X_HANDLE = "LaunchPadStudio";` and The screenshot you shared shows `LaunchPadSqkr`, which is already filled in. Confirm it is the correct account before publishing.
+3. Check the package prices and payment methods in the pricing section. The current page lists a $200 Launch Kit and $450/month Pro plan. Pro includes ongoing social management; confirm exact channels and posting volume before kickoff. Confirm payment methods before publishing. Change these to the terms you actually offer.
 4. Review all project details, availability, delivery promises, and contact links before sharing the site.
 
 ## Publish with Netlify Drop
